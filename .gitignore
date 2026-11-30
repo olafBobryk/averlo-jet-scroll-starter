@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+.env
+.env.*
+.DS_Store
+*.log
+# your frames and manifest are made by scripts/frames.sh from your own video
+public/jet/
+jet-scroll.json
+# Next.js build output
+next-env.d.ts
+*.tsbuildinfo

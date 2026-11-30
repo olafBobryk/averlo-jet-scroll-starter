@@ -1,0 +1,57 @@
+/* Jet scroll: the pinned canvas and the lines over it. Import once in app/layout.tsx. */
+.jet-scroll {
+  position: relative;
+  background: #0b0b0c;
+}
+
+.jet-scroll__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.jet-scroll__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* a soft shade at the bottom so white lines stay readable on a bright frame */
+.jet-scroll__pin::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+  pointer-events: none;
+}
+
+.jet-scroll__lines {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  display: grid;
+  padding: 0 clamp(20px, 5vw, 72px) clamp(32px, 8svh, 96px);
+}
+
+.jet-scroll__line {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0;
+  max-width: 18ch;
+  color: #fff;
+  font-size: clamp(2rem, 5.5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jet-scroll__lines { gap: 0.5em; }
+  .jet-scroll__line { grid-area: auto; font-size: clamp(1.5rem, 3.5vw, 3rem); }
+}
